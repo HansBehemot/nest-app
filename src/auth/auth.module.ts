@@ -10,7 +10,7 @@ import { JwtStrategy } from './jwt.strategy';
   imports: [
     TypeOrmModule.forFeature([User]),
     JwtModule.register({
-      secret: 'tajny-klucz',
+      secret: process.env.JWT_SECRET || 'tajny-klucz',
       signOptions: { expiresIn: '7d' },
     }),
   ],
